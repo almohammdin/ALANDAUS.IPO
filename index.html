@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جلسة شركة الأندلس التعليمية - من الإرث إلى الإدراج</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            color: #2c3e50;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: pulse 15s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .header .subtitle {
+            font-size: 1.2em;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+            font-weight: 300;
+        }
+
+        .event-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 10px 25px;
+            border-radius: 50px;
+            margin-top: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.3);
+            position: relative;
+            z-index: 1;
+        }
+
+        .content {
+            padding: 50px 40px;
+        }
+
+        .section {
+            margin-bottom: 50px;
+        }
+
+        .section-title {
+            font-size: 2em;
+            color: #1e3c72;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #2a5298;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            right: 0;
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, #2a5298, transparent);
+        }
+
+        .info-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            border-right: 5px solid #2a5298;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .info-card:hover {
+            transform: translateX(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .info-card h3 {
+            color: #1e3c72;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        .info-card p {
+            margin-bottom: 10px;
+            font-size: 1.05em;
+        }
+
+        .info-card strong {
+            color: #2a5298;
+            font-weight: 600;
+        }
+
+        .speaker-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .speaker-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            border-top: 4px solid #2a5298;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .speaker-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .speaker-card h4 {
+            color: #1e3c72;
+            font-size: 1.4em;
+            margin-bottom: 10px;
+        }
+
+        .speaker-card .position {
+            color: #2a5298;
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .speaker-card .company {
+            color: #6c757d;
+            font-size: 0.95em;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-box:hover {
+            transform: scale(1.05);
+        }
+
+        .stat-box .number {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .stat-box .label {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+            border-right: 5px solid #f97316;
+        }
+
+        .highlight-box h3 {
+            color: #c2410c;
+            margin-bottom: 20px;
+            font-size: 1.6em;
+        }
+
+        .highlight-box ul {
+            list-style: none;
+            padding-right: 0;
+        }
+
+        .highlight-box li {
+            padding: 12px 0;
+            padding-right: 30px;
+            position: relative;
+            font-size: 1.05em;
+            color: #7c2d12;
+        }
+
+        .highlight-box li::before {
+            content: '✓';
+            position: absolute;
+            right: 0;
+            color: #f97316;
+            font-weight: bold;
+            font-size: 1.3em;
+        }
+
+        .link-section {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .link-section a {
+            color: #2a5298;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .link-section a:hover {
+            color: #1e3c72;
+            text-decoration: underline;
+        }
+
+        .footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            font-size: 0.95em;
+        }
+
+        .footer a {
+            color: #3498db;
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .content {
+                padding: 30px 20px;
+            }
+            
+            .section-title {
+                font-size: 1.5em;
+            }
+            
+            .speaker-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>من الإرث إلى الإدراج</h1>
+            <p class="subtitle">رحلة شركة الأندلس التعليمية نحو الطرح العام</p>
+            <div class="event-badge">
+                Education Investment Saudi | الرياض | ديسمبر 2025
+            </div>
+        </div>
+
+        <!-- Content -->
+        <div class="content">
+            
+            <!-- نبذة عن الجلسة -->
+            <section class="section">
+                <h2 class="section-title">نبذة عن الجلسة</h2>
+                <div class="info-card">
+                    <h3>من الإرث إلى الإدراج: رحلة المؤسسات التعليمية العائلية نحو الطرح العام</h3>
+                    <p><strong>الحدث:</strong> Education Investment Saudi</p>
+                    <p><strong>التاريخ:</strong> الأربعاء، 3 ديسمبر 2025</p>
+                    <p><strong>التوقيت:</strong> 09:20 - 09:45 صباحاً (25 دقيقة)</p>
+                    <p><strong>المكان:</strong> فندق Voco، الرياض، المملكة العربية السعودية</p>
+                    <p><strong>نوع الجلسة:</strong> نقاش جماعي</p>
+                </div>
+                
+                <div class="link-section">
+                    <p><strong>رابط الحدث:</strong> <a href="https://informaconnect.com/education-investment-saudi.com/" target="_blank">https://informaconnect.com/education-investment-saudi.com/</a></p>
+                </div>
+            </section>
+
+            <!-- المتحدثون -->
+            <section class="section">
+                <h2 class="section-title">المتحدثون في الجلسة</h2>
+                <div class="speaker-grid">
+                    <div class="speaker-card">
+                        <h4>المهندس يوسف الخريجي</h4>
+                        <p class="position">الرئيس التنفيذي وعضو مجلس الإدارة</p>
+                        <p class="company">شركة الأندلس التعليمية</p>
+                        <div class="link-section" style="margin-top: 15px;">
+                            <a href="https://sa.linkedin.com/company/alandalusedu" target="_blank">الملف الشخصي على لينكد إن →</a>
+                        </div>
+                    </div>
+                    
+                    <div class="speaker-card">
+                        <h4>فوزية باتنكار</h4>
+                        <p class="position">رئيس الاستثمار والخزينة</p>
+                        <p class="company">شركة الأندلس التعليمية</p>
+                        <div class="link-section" style="margin-top: 15px;">
+                            <a href="https://sa.linkedin.com/company/alandalusedu" target="_blank">الملف الشخصي على لينكد إن →</a>
+                        </div>
+                    </div>
+                    
+                    <div class="speaker-card">
+                        <h4>د. سهل ياسين</h4>
+                        <p class="position">المدير العام</p>
+                        <p class="company">شركة الأندلس التعليمية</p>
+                        <div class="link-section" style="margin-top: 15px;">
+                            <a href="https://sa.linkedin.com/company/alandalusedu" target="_blank">الملف الشخصي على لينكد إن →</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- نبذة عن الشركة -->
+            <section class="section">
+                <h2 class="section-title">نبذة عن شركة الأندلس التعليمية</h2>
+                <div class="info-card">
+                    <h3>منظومة تعليمية رائدة منذ 1984</h3>
+                    <p>منظومة تعليمية رائدة تبني جيلاً يمتلك قدرات تعلم عالمية، من خلال مدارسها في جدة، الطائف، مكة المكرمة، أبها، خميس مشيط، الجوف، ونجران.</p>
+                    
+                    <div class="stats-grid" style="margin-top: 30px;">
+                        <div class="stat-box">
+                            <div class="number">1984</div>
+                            <div class="label">سنة التأسيس</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="number">13</div>
+                            <div class="label">فرعاً في 7 مدن</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="number">+500</div>
+                            <div class="label">موظف</div>
+                        </div>
+                    </div>
+                    
+                    <div class="link-section" style="margin-top: 30px;">
+                        <p><strong>الموقع الإلكتروني:</strong> <a href="https://as.edu.sa/" target="_blank">https://as.edu.sa/</a></p>
+                        <p><strong>صفحة لينكد إن:</strong> <a href="https://sa.linkedin.com/company/alandalusedu" target="_blank">https://sa.linkedin.com/company/alandalusedu</a></p>
+                    </div>
+                </div>
+                
+                <div class="highlight-box">
+                    <h3>إنجازات بارزة</h3>
+                    <ul>
+                        <li>حصلت على اعتمادية Cognia العالمية مع التميز لعام 2025</li>
+                        <li>الشركة التعليمية السعودية الوحيدة لهذا العام بين 40,000 مدرسة وشركة حول العالم</li>
+                        <li>ضمن 35 مؤسسة فقط حول العالم نالت تكريم Cognia مع مرتبة الشرف</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- أبرز ما تم استعراضه في الجلسة -->
+            <section class="section">
+                <h2 class="section-title">أبرز ما تم استعراضه في الجلسة</h2>
+                
+                <div class="info-card">
+                    <h3>التحولات الهيكلية في قطاع التعليم السعودي</h3>
+                    <p>شهد قطاع التعليم الأهلي في المملكة تحولاً واضحاً من التعليم الحكومي إلى التعليم الأهلي، مدعوماً بعوامل ديموغرافية واقتصادية وتنظيمية قوية تخلق فرصاً استثمارية استثنائية.</p>
+                </div>
+
+                <div class="info-card">
+                    <h3>النمو السكاني والديموغرافيا</h3>
+                    <p>تتجه المملكة للوصول إلى <strong>37 مليون نسمة بحلول 2029</strong>، مدفوعة برؤية 2030 والبنية التحتية والقطاعات الجديدة. التركيبة السكانية الشابة تعني طلباً مستمراً وليس موجات قصيرة، مع نمو واضح في السكان غير السعوديين كمحرك رئيسي للمدارس العالمية.</p>
+                </div>
+
+                <div class="info-card">
+                    <h3>قوة الاقتصاد والقدرة على الإنفاق</h3>
+                    <p>يتجه الاقتصاد السعودي نحو تنويع حقيقي بعيداً عن النفط، مع:</p>
+                    <ul style="margin-top: 15px; padding-right: 20px;">
+                        <li style="margin-bottom: 10px;"><strong>ارتفاع دخل الفرد بمعدل نمو سنوي يتجاوز 3%</strong></li>
+                        <li style="margin-bottom: 10px;">استقرار تضخمي</li>
+                        <li style="margin-bottom: 10px;">زيادة واضحة في إنفاق الأسر على جودة الحياة، ومنها التعليم</li>
+                    </ul>
+                    <p style="margin-top: 15px;">هذا يوفر أساساً مالياً مستقراً لبناء مدارس ونماذج تشغيل طويلة المدى.</p>
+                </div>
+
+                <div class="info-card">
+                    <h3>رؤية 2030 ودورها المحوري</h3>
+                    <p>التعليم ليس مستفيداً فقط من رؤية 2030، بل محرك رئيسي لها. المبادرات الحكومية واضحة من تطوير البنية التحتية إلى رفع جودة المعلمين وتحسين مهارات الطلاب، مع برامج التحول الوطني وتنمية القدرات البشرية والخصخصة التي تزيد مشاركة القطاع الخاص.</p>
+                </div>
+
+                <div class="highlight-box">
+                    <h3>جاذبية قطاع التعليم الأساسي (K-12)</h3>
+                    <ul>
+                        <li>نمو الطلب واضح ومضمون</li>
+                        <li>تكاليف أقل مقارنة بالتعليم العالي</li>
+                        <li>عائد أعلى على الاستثمار على المدى الطويل</li>
+                        <li>معظم صفقات الاندماجات والاستحواذات (M&A) مركزة على هذا القطاع</li>
+                    </ul>
+                </div>
+
+                <div class="info-card">
+                    <h3>الحوكمة كعامل نجاح حاسم</h3>
+                    <p>أثبتت الشركات التعليمية الرائدة أن <strong>الحوكمة القوية = نمو أسرع + قدرة تمويل أفضل + جاهزية للإدراج</strong>. هيكل مجالس الإدارة، اللجان، الرقابة، وإدارة المخاطر أصبحت عناصر رئيسية في تقييم أي منصة تعليمية.</p>
+                </div>
+
+                <div class="info-card">
+                    <h3>التميز الأكاديمي كميزة تنافسية</h3>
+                    <p>المدارس الناجحة تعتمد على إطار أكاديمي صارم، معلمين مؤهلين، ووحدة تميز أكاديمي حقيقية. الاعتمادات الدولية مثل Cognia وIB وKagan أصبحت شرطاً وليس رفاهية.</p>
+                </div>
+
+                <div class="info-card">
+                    <h3>تنوع المناهج والمسارات التعليمية</h3>
+                    <p>تقدم المدارس الرائدة مناهج متنوعة (سعودي، أمريكي، مصري) بالإضافة لمسارات متخصصة للموهوبين، تحفيظ القرآن، وذوي الاحتياجات الخاصة. هذا التنوع يسمح بتوسيع قاعدة الطلب وزيادة الربحية.</p>
+                </div>
+
+                <div class="info-card">
+                    <h3>نتائج الطلاب المتميزة</h3>
+                    <p>تحقق المدارس الرائدة نجاحات واضحة في اختبارات القدرات والتحصيلي، والقبول في جامعات عالمية مرموقة مثل McGill وEdinburgh وPenn State، بالإضافة إلى تخريج قيادات في مختلف المجالات.</p>
+                </div>
+
+                <div class="highlight-box">
+                    <h3>فرص السوق والاندماجات</h3>
+                    <ul>
+                        <li><strong>أكبر مشغل في السوق يمتلك أقل من 4% من الحصة السوقية</strong></li>
+                        <li>السوق موزع وغير مركز، مما يعني فرص استحواذ ضخمة</li>
+                        <li>غياب لاعب مهيمن يفتح المجال للنمو</li>
+                        <li>القطاع يتجه نحو اندماجات المشغلين واستحواذات على مدارس مستقرة</li>
+                        <li>بناء منصات تعليمية كبيرة قابلة للإدراج في الأسواق المالية</li>
+                    </ul>
+                </div>
+
+                <div class="info-card">
+                    <h3>الخلاصة الاستثمارية</h3>
+                    <p>سوق التعليم في السعودية يشهد أكبر موجة تحول في تاريخه. الديموغرافيا، الاقتصاد، رؤية 2030، والتقنيات الجديدة كلها عوامل داعمة. الرابح الحقيقي هو المشغل القادر على الجمع بين <strong>التميز الأكاديمي، الحوكمة القوية، النمو المنضبط، ومنصة تشغيل قوية</strong>.</p>
+                </div>
+            </section>
+
+            <!-- الأرقام الرئيسية -->
+            <section class="section">
+                <h2 class="section-title">الأرقام الرئيسية للمستثمرين</h2>
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <div class="number">37 مليون</div>
+                        <div class="label">عدد السكان المتوقع بحلول 2029</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="number">+3%</div>
+                        <div class="label">معدل نمو دخل الفرد سنوياً</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="number">&lt;4%</div>
+                        <div class="label">حصة أكبر مشغل في السوق</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="number">K-12</div>
+                        <div class="label">القطاع الأعلى عائداً على الاستثمار</div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>شركة الأندلس التعليمية | <a href="https://as.edu.sa/" target="_blank">as.edu.sa</a></p>
+            <p style="margin-top: 10px; opacity: 0.8;">Education Investment Saudi | ديسمبر 2025 | الرياض، المملكة العربية السعودية</p>
+        </div>
+    </div>
+</body>
+</html>
